@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 
@@ -24,7 +24,11 @@ X = (df[cols].values - mins) / (maxs - mins)   # MinMaxScaler
 y = df[target].values                          # kept in real score points
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-lr = LinearRegression().fit(X_train, y_train)
+# The three factors are strongly correlated (Qudrat vs external evaluation = 0.78), so plain
+# LinearRegression gives Qudrat a NEGATIVE weight (higher Qudrat -> lower Tahsili), which is wrong
+# for the website. Ridge shrinks the weights and keeps them all positive.
+lr = Ridge(alpha=50).fit(X_train, y_train)
+assert (lr.coef_ > 0).all(), 'every factor must push Tahsili up'
 mae = mean_absolute_error(y_test, lr.predict(X_test))
 
 model = {
