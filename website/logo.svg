@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="شعار بصيرة">
+  <rect width="64" height="64" rx="14" fill="#1F6F5C"/>
+  <!-- rising bar chart -->
+  <rect x="11" y="40" width="10" height="14" rx="2" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="24" y="32" width="10" height="22" rx="2" fill="#FFFFFF" opacity="0.8"/>
+  <rect x="37" y="25" width="10" height="29" rx="2" fill="#C9A227"/>
+  <!-- graduation cap sitting on the tallest bar -->
+  <path d="M35 16.5 V21 Q42 25 49 21 V16.5 Z" fill="#FFFFFF"/>
+  <polygon points="42,7 56,13 42,19 28,13" fill="#FFFFFF"/>
+  <!-- tassel -->
+  <path d="M42 13 L53 15.5 V22" fill="none" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="53" cy="23.5" r="2" fill="#C9A227"/>
+</svg>

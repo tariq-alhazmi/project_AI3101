@@ -1,0 +1,228 @@
+/* ===== Light theme colors (change them here and the whole site follows) ===== */
+:root {
+  --green: #1F6F5C;          /* main color: headings, numbers */
+  --button: #1F6F5C;         /* main button */
+  --button-hover: #17574A;
+  --gold: #C9A227;           /* accent: steps, result border */
+  --result-bg: #FBF6E6;      /* result background */
+  --background: #F5F7F6;     /* page background */
+  --card: #FFFFFF;           /* main card */
+  --soft: #EEF5F2;           /* school card */
+  --text: #1E2A27;           /* main text */
+  --muted: #5F6F6B;          /* secondary text */
+  --border: #D9E2DF;         /* input borders */
+  --input-bg: #FFFFFF;
+  --disabled-bg: #EEF2F0;
+  --disabled-text: #9AA8A4;
+  --button-disabled: #A9BDB7;
+  --error: #B3261E;
+  --error-bg: #FDECEA;
+  --shadow: 0 6px 24px rgba(31, 111, 92, 0.10);
+}
+
+/* ===== Dark theme colors ===== */
+[data-theme="dark"] {
+  --green: #4FC3A1;
+  --button: #23856D;
+  --button-hover: #2A9A7F;
+  --gold: #D4AF37;
+  --result-bg: #262214;
+  --background: #111715;
+  --card: #1A2320;
+  --soft: #20302B;
+  --text: #E4ECE9;
+  --muted: #9AACA6;
+  --border: #33433E;
+  --input-bg: #141C19;
+  --disabled-bg: #1E2724;
+  --disabled-text: #5F706B;
+  --button-disabled: #2C3B37;
+  --error: #F2B8B5;
+  --error-bg: #3A1F1D;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Page ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== Header ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 20px;
+}
+.logo { width: 56px; height: 56px; }
+.brand { margin: 0; font-size: 30px; font-weight: 800; color: var(--green); }
+.tagline { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Light / dark toggle (pushed to the far side of the header) */
+.theme-toggle {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--green);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+.theme-toggle:hover { border-color: var(--green); }
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+/* ===== Main card ===== */
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--button);
+  transition: background 0.3s;
+}
+
+.field { margin-bottom: 18px; }
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* Gold circle with the step number */
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-size: 13px;
+}
+
+select, input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(31, 111, 92, 0.25);
+}
+select:disabled, input:disabled { background: var(--disabled-bg); color: var(--disabled-text); }
+input::placeholder { color: var(--disabled-text); }
+
+/* ===== School card ===== */
+.school-card {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.info { display: flex; flex-direction: column; text-align: center; }
+.info-label { font-size: 12px; color: var(--muted); }
+.info-value { font-size: 18px; font-weight: 700; color: var(--green); }
+
+/* ===== Main button ===== */
+.primary-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--button);
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.primary-btn:hover:not(:disabled) { background: var(--button-hover); }
+.primary-btn:disabled { background: var(--button-disabled); color: var(--disabled-text); cursor: not-allowed; }
+
+/* ===== Error ===== */
+.error {
+  margin: 14px 0 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--error);
+  text-align: center;
+}
+
+/* ===== Result ===== */
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  background: var(--result-bg);
+  text-align: center;
+}
+.result p { margin: 0; }
+.result-label { font-size: 15px; color: var(--muted); }
+.result-number { font-size: 48px; font-weight: 800; color: var(--green); line-height: 1.2; }
+.result-range { font-size: 15px; }
+.result-actual {
+  margin-top: 12px !important;
+  padding-top: 12px;
+  border-top: 1px dashed var(--gold);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Hide anything with the "hidden" class */
+.hidden { display: none !important; }
+
+/* ===== Small screens (phones) ===== */
+@media (max-width: 420px) {
+  .card { padding: 20px; }
+  .school-card { grid-template-columns: 1fr; }
+  .result-number { font-size: 40px; }
+}

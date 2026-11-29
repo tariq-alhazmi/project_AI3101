@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بصيرة | توقّع التحصيلي للمدارس الثانوية</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <!-- Arabic font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply the saved theme (or the device's theme) before the page appears -->
+  <script>
+    (function () {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Header: logo + name + tagline -->
+  <header class="site-header">
+    <img src="logo.svg" alt="شعار بصيرة" class="logo">
+    <div>
+      <h1 class="brand">بصيرة</h1>
+      <p class="tagline">توقّع متوسط التحصيلي للمدارس الثانوية بالذكاء الاصطناعي</p>
+    </div>
+    <!-- Light / dark mode button -->
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تبديل النمط الداكن">
+      <!-- moon: shown in light mode -->
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <!-- sun: shown in dark mode -->
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"/>
+        <path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="card">
+
+    <!-- Step 1: education administration -->
+    <div class="field">
+      <label for="admin"><span class="step">1</span> الإدارة التعليمية</label>
+      <select id="admin">
+        <option value="">جاري التحميل...</option>
+      </select>
+    </div>
+
+    <!-- Step 2: school (locked until an administration is chosen) -->
+    <div class="field">
+      <label for="school"><span class="step">2</span> المدرسة</label>
+      <select id="school" disabled>
+        <option value="">اختر الإدارة أولاً</option>
+      </select>
+    </div>
+
+    <!-- School card: filled automatically from the data -->
+    <section id="school-card" class="school-card hidden">
+      <div class="info">
+        <span class="info-label">المنطقة</span>
+        <span id="region" class="info-value"></span>
+      </div>
+      <div class="info">
+        <span class="info-label">التقويم الخارجي</span>
+        <span id="external" class="info-value"></span>
+      </div>
+      <div class="info">
+        <span class="info-label">التقويم الذاتي</span>
+        <span id="self" class="info-value"></span>
+      </div>
+    </section>
+
+    <!-- Step 3: Qudrat score typed by the user -->
+    <div class="field">
+      <label for="qudrat"><span class="step">3</span> متوسط القدرات</label>
+      <input type="number" id="qudrat" min="0" max="100" step="0.01" placeholder="أدخل درجة من 0 إلى 100" disabled>
+    </div>
+
+    <button id="predict-btn" class="primary-btn" disabled>توقّع التحصيلي</button>
+
+    <!-- Error message -->
+    <p id="error" class="error hidden"></p>
+
+    <!-- Result -->
+    <section id="result" class="result hidden">
+      <p class="result-label">التحصيلي المتوقع</p>
+      <p id="prediction" class="result-number"></p>
+      <p id="range" class="result-range"></p>
+      <p id="actual" class="result-actual"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
