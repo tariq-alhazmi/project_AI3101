@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بصيرة | توقّع التحصيلي للمدارس الثانوية</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <!-- Arabic font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply the saved theme (or the device's theme) before the page appears -->
+  <script>
+    (function () {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ===================== Top bar (inner pages) ===================== -->
+  <header class="topbar hidden" id="topbar">
+    <a href="#home" class="topbar-brand">
+      <img src="logo.svg" alt="" class="topbar-logo">
+      <span>بصيرة</span>
+    </a>
+    <nav class="topbar-nav">
+      <a href="#predict" data-view="predict">التوقع</a>
+      <a href="#map" data-view="map">الخريطة</a>
+      <a href="#about" data-view="about">عن النموذج</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="تبديل النمط الداكن">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+  </header>
+
+  <!-- ===================== 1. Landing page ===================== -->
+  <section class="view view-home" id="view-home">
+    <button class="theme-toggle home-toggle" type="button" aria-label="تبديل النمط الداكن">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+
+    <div class="hero">
+      <img src="logo.svg" alt="شعار بصيرة" class="hero-logo">
+      <h1 class="hero-title">بصيرة</h1>
+      <p class="hero-tagline">نظرة ذكية على أداء المدارس الثانوية في المملكة</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="stat-schools">5,086</strong><span>مدرسة</span></div>
+        <div class="hero-stat"><strong id="stat-regions">13</strong><span>منطقة</span></div>
+        <div class="hero-stat"><strong id="stat-admins">50</strong><span>إدارة تعليمية</span></div>
+        <div class="hero-stat"><strong>±2.9</strong><span>متوسط خطأ النموذج</span></div>
+      </div>
+
+      <p class="hero-question">ماذا تريد أن تستكشف؟</p>
+
+      <div class="choices">
+        <a href="#predict" class="choice">
+          <span class="choice-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6"/><path d="M5 9l5-4 4 3 5-4"/></svg>
+          </span>
+          <span class="choice-text">
+            <strong>توقّع التحصيلي</strong>
+            <span>اختر مدرستك وأدخل درجة القدرات ليتوقع النموذج متوسط التحصيلي</span>
+          </span>
+          <span class="choice-arrow" aria-hidden="true">←</span>
+        </a>
+        <a href="#map" class="choice">
+          <span class="choice-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </span>
+          <span class="choice-text">
+            <strong>خريطة المناطق</strong>
+            <span>قارن متوسطات المناطق الـ13 ونسبها في القدرات والتحصيلي والتقويم</span>
+          </span>
+          <span class="choice-arrow" aria-hidden="true">←</span>
+        </a>
+      </div>
+
+      <a href="#about" class="hero-link">كيف يعمل النموذج؟ ←</a>
+    </div>
+  </section>
+
+  <!-- ===================== 2. Prediction ===================== -->
+  <section class="view hidden" id="view-predict">
+    <div class="page-head narrow">
+      <h2>توقّع متوسط التحصيلي</h2>
+      <p>اختر الإدارة والمدرسة، ثم أدخل متوسط القدرات ليتوقع النموذج متوسط التحصيلي</p>
+    </div>
+
+    <main class="card narrow">
+      <!-- Step 1: education administration -->
+      <div class="field">
+        <label for="admin"><span class="step">1</span> الإدارة التعليمية</label>
+        <select id="admin">
+          <option value="">جاري التحميل...</option>
+        </select>
+      </div>
+
+      <!-- Step 2: school (locked until an administration is chosen) -->
+      <div class="field">
+        <label for="school"><span class="step">2</span> المدرسة</label>
+        <input type="search" id="school-search" class="search" placeholder="ابحث باسم المدرسة..." disabled>
+        <select id="school" disabled>
+          <option value="">اختر الإدارة أولاً</option>
+        </select>
+      </div>
+
+      <!-- School card: filled automatically from the data -->
+      <section id="school-card" class="school-card hidden">
+        <div class="school-info">
+          <div class="info">
+            <span class="info-label">المنطقة</span>
+            <span id="region" class="info-value"></span>
+          </div>
+          <div class="info">
+            <span class="info-label">التقويم الخارجي</span>
+            <span id="external" class="info-value"></span>
+          </div>
+          <div class="info">
+            <span class="info-label">التقويم الذاتي</span>
+            <span id="self" class="info-value"></span>
+          </div>
+        </div>
+        <p id="verdict" class="verdict"></p>
+      </section>
+
+      <!-- Step 3: Qudrat score typed by the user -->
+      <div class="field">
+        <label for="qudrat"><span class="step">3</span> متوسط القدرات</label>
+        <input type="number" id="qudrat" min="0" max="100" step="0.01" placeholder="أدخل درجة من 0 إلى 100" disabled>
+      </div>
+
+      <button id="predict-btn" class="primary-btn" disabled>توقّع التحصيلي</button>
+
+      <p id="error" class="error hidden"></p>
+
+      <section id="result" class="result hidden">
+        <p class="result-label">التحصيلي المتوقع</p>
+        <p id="prediction" class="result-number"></p>
+        <p id="range" class="result-range"></p>
+        <p id="actual" class="result-actual"></p>
+      </section>
+    </main>
+  </section>
+
+  <!-- ===================== 3. Regions map ===================== -->
+  <section class="view hidden" id="view-map">
+    <div class="page-head wide">
+      <h2>خريطة المناطق</h2>
+      <p>اختر المؤشر، ثم مرّر أو اضغط على أي منطقة لعرض تفاصيلها</p>
+    </div>
+
+    <div class="wide">
+      <div class="metric-chips" id="metric-chips" role="tablist" aria-label="المؤشر"></div>
+
+      <div class="map-layout">
+        <div class="card map-card">
+          <div class="map-head">
+            <h3 id="map-title"></h3>
+            <p id="map-subtitle"></p>
+          </div>
+          <div class="map-wrap" id="map-wrap">
+            <svg id="map-svg" role="img" aria-label="خريطة المناطق"></svg>
+            <div class="tooltip hidden" id="tooltip"></div>
+          </div>
+          <div class="map-legend" id="map-legend"></div>
+          <p class="map-note">حدود المناطق في الخريطة تقريبية للتوضيح · الأرقام محسوبة من بيانات المدارس</p>
+        </div>
+
+        <aside class="card region-panel" id="region-panel"></aside>
+      </div>
+
+      <div class="card ranking-card">
+        <div class="map-head">
+          <h3 id="ranking-title"></h3>
+          <p id="ranking-note"></p>
+        </div>
+        <div class="ranking" id="ranking"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. About the model ===================== -->
+  <section class="view hidden" id="view-about">
+    <div class="page-head wide">
+      <h2>عن النموذج</h2>
+      <p>كيف يتوقع "بصيرة" التحصيلي، وما مدى دقته</p>
+    </div>
+
+    <div class="wide">
+      <div class="tiles">
+        <div class="tile"><strong>2.9</strong><span>درجة متوسط الخطأ</span></div>
+        <div class="tile"><strong>68%</strong><span>من الفروق بين المدارس يفسّرها النموذج (R²)</span></div>
+        <div class="tile"><strong>83%</strong><span>من التوقعات ضمن ±5 درجات من الحقيقة</span></div>
+        <div class="tile"><strong id="tile-schools">5,086</strong><span>مدرسة تدرّب عليها النموذج</span></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <h3>مقارنة الخوارزميات</h3>
+          <p class="card-sub">قارنّا 3 خوارزميات على 1,018 مدرسة لم ترها أثناء التدريب</p>
+          <div class="table-wrap">
+            <table class="compare-table" id="compare-table"></table>
+          </div>
+          <p class="card-foot">MAE و RMSE بالدرجات (الأقل أفضل) · R² من 0 إلى 1 (الأعلى أفضل)</p>
+        </div>
+
+        <div class="card">
+          <h3>أهمية العوامل</h3>
+          <p class="card-sub">كم يعتمد كل نموذج على كل عامل عند التوقع</p>
+          <div id="importance"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>كيف يعمل؟</h3>
+        <ol class="steps">
+          <li><strong>البيانات</strong><span>5,089 مدرسة ثانوية، ولكل مدرسة 5 سنوات من القدرات والتحصيلي والتقويم الذاتي والخارجي.</span></li>
+          <li><strong>التجهيز</strong><span>حذف 3 مدارس ناقصة البيانات، وتوحيد مقاييس العوامل بين 0 و 1.</span></li>
+          <li><strong>التدريب والمقارنة</strong><span>تدريب 3 خوارزميات على 80% من المدارس، واختبارها على 20% لم ترها.</span></li>
+          <li><strong>الموقع</strong><span>الانحدار الخطي كان الأدق، فيستخدمه الموقع لتوقع التحصيلي.</span></li>
+        </ol>
+      </div>
+
+      <div class="about-grid">
+        <div class="card note-card">
+          <h3>لماذا ينخفض التوقع أحياناً عند رفع القدرات؟</h3>
+          <p>القدرات مرتبطة بقوة بالتقويم الخارجي (0.78) والتقويم الذاتي (0.73)، فلا تضيف معلومة جديدة كثيراً بعد معرفة التقويمين. لذلك أعطاها النموذج وزناً سالباً للتصحيح، وتسمى هذه الظاهرة <strong>التعدد الخطي (Multicollinearity)</strong>. أما وحدها، فعلاقة القدرات بالتحصيلي إيجابية.</p>
+        </div>
+        <div class="card note-card">
+          <h3>عن البيانات</h3>
+          <p>البيانات مزيج من بيانات مفتوحة وسجلات محاكاة، وتُستخدم لأغراض تعليمية فقط، ولا تمثل نتائج رسمية لأي مدرسة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
