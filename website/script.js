@@ -433,10 +433,10 @@ function renderRegionPanel() {
 // ===================== About page =====================
 function setupAbout() {
   // Comparison table
-  const best = model.comparison.reduce((a, b) => (b.mae < a.mae ? b : a));
+  const best = model.comparison.find((row) => row.used) || model.comparison.reduce((a, b) => (b.mae < a.mae ? b : a));
   const rows = model.comparison.map((row) => `
     <tr class="${row === best ? 'best' : ''}">
-      <td>${row.model}${row === best ? '<span class="badge">الأفضل</span>' : ''}</td>
+      <td>${row.model}${row === best ? '<span class="badge">المستخدم في الموقع</span>' : ''}</td>
       <td>${fmt(row.mae, 3)}</td>
       <td>${fmt(row.rmse, 3)}</td>
       <td>${fmt(row.r2_test, 3)}</td>
